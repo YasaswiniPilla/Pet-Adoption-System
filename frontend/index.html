@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pet Adoption</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+</head>
+<body>
+
+  <!-- Home Page -->
+  <div class="container" id="homePage">
+    <div class="login-container">
+      <img src="images/login-icon.png" alt="Login" class="login-icon" onclick="showPage('loginPage')" />
+    </div>
+
+    <h1> 🐾 Paw Match </h1>
+    <p class="subtitle">Connect pets with loving families ❤️</p>
+
+    <div class="button-container">
+      <button onclick="showPage('addPetPage')">Add a Pet</button>
+      <button onclick="showPage('viewPetsPage')">View Available Pets</button>
+      <button onclick="showPage('profilePage')">My Profile</button>
+    </div>
+  </div>
+
+  <!-- Add Pet Page -->
+  <div class="form-container hidden" id="addPetPage">
+    <h1>Add a Pet</h1>
+    <!-- name="image" is required because server multer expects that field name -->
+    <form id="addPetForm" enctype="multipart/form-data">
+      <input type="text" name="name" id="petName" placeholder="Pet Name" required />
+      <input type="number"
+       name="age"
+       id="petAge"
+       placeholder="Age (0.1 = 1 month, max 20 years)"
+       min="0.1"
+       max="20"
+       step="0.1"
+       title="Age should be between 1 month (0.1) and 20 years"
+       required />      <input type="text" name="type" id="petType" placeholder="Type (Dog, Cat, etc.)" required />
+      <input type="text" name="breed" id="petBreed" placeholder="Breed" required />
+      <textarea name="description" id="petDesc" placeholder="Description" required></textarea>
+      <input type="text" name="phone" id="petPhone" placeholder="Phone Number" pattern = [0-9]{10} title="Enter 10 digit mobile number"  required />
+      <input type="text" name="health" id="petHealth" placeholder="Health Status" required />
+      <input type="text" name="location" id="petLocation" placeholder="Location" required />
+
+      <label>Upload Image</label>
+      <input type="file" name="image" id="petImage" accept="image/*" required />
+
+      <button type="submit">Submit</button>
+    </form>
+    <button class="back-btn" onclick="showPage('homePage')">Back to Home</button>
+  </div>
+
+  <!-- Login Page -->
+  <div class="form-container hidden" id="loginPage">
+    <h1>Login</h1>
+    <form id="loginForm">
+      <input type="email" id="loginEmail" placeholder="Email" required />
+      <input type="password" id="loginPassword" placeholder="Password" required />
+      <button type="submit">Login</button>
+    </form>
+
+    <p><a href="#" id="forgotPasswordLink">Forgot Password?</a></p>
+    <p>Not a member? <a href="#" id="createAccountLink">Create account</a></p>
+    <button class="back-btn" onclick="showPage('homePage')">Back to Home</button>
+  </div>
+
+  <!-- Create Account Page -->
+  <div class="form-container hidden" id="createAccountPage">
+    <h1>Create Account</h1>
+    <!-- enctype not strictly needed because we use JS FormData, but allow file selection -->
+    <form id="createAccountForm" enctype="multipart/form-data">
+      <!-- Basic Info -->
+      <input type="text" id="fullName" name="fullName" placeholder="Full Name" required />
+      <input type="email" id="email" name="email" placeholder="Email Address" required />
+      <input type="text" id="phoneNumber" name="phoneNumber" placeholder="Phone Number" required />
+      <textarea id="fullAddress" name="fullAddress" placeholder="Full Address" required></textarea>
+
+      <!-- Login Info -->
+      <input type="text" id="username" name="username" placeholder="Choose a Username" />
+      <input type="password" id="signupPassword" name="password" placeholder="Password" required />
+      <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm Password" required />
+
+      <!-- Location Info -->
+      <input type="text" id="city" name="city" placeholder="City" required />
+      <input type="text" id="state" name="state" placeholder="State" required />
+      <input type="text" id="country" name="country" placeholder="Country" required />
+
+      <!-- Adoption Related -->
+      <label>Do you own pets currently?</label>
+      <select id="hasPets" name="hasPets" required>
+        <option value="">Select</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+
+      <label>Preferred Pet Type</label>
+      <select id="preferredPet" name="preferredPet" required>
+        <option value="">Select</option>
+        <option value="dog">Dog</option>
+        <option value="cat">Cat</option>
+        <option value="rabbit">Rabbit</option>
+        <option value="other">Other</option>
+      </select>
+
+      <!-- Aadhar (MANDATORY .png) -->
+      <label>Upload Aadhar (PNG, mandatory)</label>
+      <!-- name="aadhar" required by backend upload field -->
+      <input type="file" id="aadharId" name="aadhar" accept=".png,image/png" required />
+
+      <button type="submit">Create Account</button>
+    </form>
+
+    <button class="back-btn" onclick="showPage('loginPage')">Back to Login</button>
+  </div>
+
+  <!-- Profile Page -->
+  <div class="form-container hidden" id="profilePage">
+    <h1>My Profile</h1>
+    <div id="profileDetails"></div>
+
+    <h2>My Pets</h2>
+    <div id="myPetsList"></div>
+
+    <h2>Applications for my pets</h2>
+    <div id="ownerApplications"></div>
+
+    <button class="back-btn" onclick="showPage('homePage')">Back to Home</button>
+  </div>
+
+
+  <!-- Forgot Password Page -->
+  <div class="form-container hidden" id="forgotPasswordPage">
+    <h1>Forgot Password</h1>
+    <p>Enter your registered email to reset your password.</p>
+
+    <form id="forgotPasswordForm">
+      <input type="email" id="resetEmail" placeholder="Enter your email" required />
+      <button type="submit">Send Reset Link</button>
+    </form>
+
+    <button class="back-btn" onclick="showPage('loginPage')">Back to Login</button>
+  </div>
+
+
+  <!-- Reset Password Popup -->
+  <div id="resetPopup" class="popup">
+    <div class="popup-content">
+      <span class="close" id="closePopup">&times;</span>
+      <h2>Reset Password</h2>
+      <form id="resetForm">
+        <input type="email" id="resetEmail" placeholder="Enter your email" required>
+        <input type="password" id="newPassword" placeholder="Enter new password" required>
+        <button type="submit" class="btn">Reset</button>
+      </form>
+    </div>
+  </div>
+
+
+
+<!-- Adoption Form Page (replace the old adoptPetPage div with this) -->
+<div class="form-container hidden" id="adoptPetPage">
+  <form id="adoptPetForm">
+    <h2 id="selectedPetName"></h2>
+
+    <label>Why do you want to adopt this pet?</label>
+    <textarea id="reason" required></textarea>
+
+    <label>Do you have any previous pet experience?</label>
+    <textarea id="experience" required></textarea>
+
+    <label>Your Location</label>
+    <input id="location" type="text" placeholder="Your Location" required>
+
+    <label>Your Phone Number</label>
+    <input id="phone" type="text" placeholder="Your Phone Number" required>
+
+    <!-- Adoption Terms (scrollable) -->
+    <label>Adoption Terms — please read carefully</label>
+    <div class="terms-box" id="adoptionTerms">
+      <ol>
+        <li>I will provide proper food, water, shelter and medical care for the pet.</li>
+        <li>I will not abandon, sell or give away the pet without notifying the adoption center.</li>
+        <li>I will take the pet for regular veterinary check-ups and vaccinations as required.</li>
+        <li>I will keep the pet in a safe, clean and healthy environment and will not subject it to cruelty.</li>
+        <li>If the pet is not already spayed or neutered, I will have it done at the appropriate age (if required by owner/shelter).</li>
+        <li>If I can no longer care for the pet, I will return it to the adoption center rather than abandon it.</li>
+        <li>I will ensure the pet has appropriate identification (collar/tag or microchip) to help reunite if lost.</li>
+        <li>I accept legal responsibility for the pet after adoption and agree to comply with local pet laws and regulations.</li>
+        <li>I give permission for the shelter/owner to perform reasonable follow-up (calls or home visits) to check the pet’s well-being.</li>
+        <li>I will keep an open line of communication with the pet owner/shelter about the pet’s welfare.</li>
+      </ol>
+    </div>
+
+    <label class="agree-label">
+      <input type="checkbox" id="agreed" required>
+      I have read and agree to the adoption terms above.
+    </label>
+
+    <button type="submit">Submit Application</button>
+  </form>
+  <button class="back-btn" onclick="showPage('viewPetsPage')">Back to Pets</button>
+</div>
+
+  
+
+  <!-- View Pets Page -->
+  <div class="form-container hidden" id="viewPetsPage">
+    <h1>Available Pets</h1>
+    <div class="pet-list" id="petList"></div>
+    <button class="back-btn" onclick="showPage('homePage')">Back to Home</button>
+  </div>
+
+  <script src="script.js"></script>
+
+  <script>
+    // Hook the inline links (these also exist in script.js but keep here for immediate behavior)
+    document.getElementById('forgotPasswordLink').addEventListener('click', (e) => {
+      e.preventDefault();
+      showPage('forgotPasswordPage');
+    });
+    document.getElementById('createAccountLink').addEventListener('click', (e) => {
+      e.preventDefault();
+      showPage('createAccountPage');
+    });
+
+    // Show home initially
+    document.addEventListener('DOMContentLoaded', () => showPage('homePage'));
+  </script>
+</body>
+</html>

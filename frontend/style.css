@@ -1,0 +1,259 @@
+/* global */
+* { box-sizing: border-box; }
+html,body { height: 100%; margin: 0; font-family: Arial, sans-serif; }
+
+/* page background & centering */
+body {
+  background: url('https://dogparksnearme.pet/wp-content/uploads/2025/05/Dog-Park-Near-me-2.jpeg') no-repeat center center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 30px 12px;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* main card containers (home, forms, profile, etc.) */
+.container, .form-container {
+  width: 100%;
+  max-width: 720px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+  text-align: center;
+  position: relative;
+}
+
+/* hide pages */
+.hidden { display: none; }
+
+/* headings */
+h1 { margin: 0 0 12px; font-size: 1.6rem; }
+h2 { margin: 12px 0; font-size: 1.25rem; }
+
+/* button container on home */
+.button-container {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.button-container button {
+  min-width: 160px;
+}
+
+/* generic buttons */
+button {
+  padding: 12px 14px;
+  border: none;
+  border-radius: 10px;
+  background: #4CAF50;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform .08s ease, background .15s ease;
+}
+button:hover { transform: translateY(-2px); background: #388E3C; }
+.back-btn { background: #616161; }
+.back-btn:hover { background: #333; }
+
+/* inputs and textareas */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="file"],
+textarea,
+select {
+  width: 100%;
+  max-width: 640px;
+  padding: 10px 12px;
+  margin: 8px auto;
+  border-radius: 8px;
+  border: 1px solid #d0d0d0;
+  font-size: 0.95rem;
+  display: block;
+  background: #fff;
+}
+textarea { min-height: 90px; resize: vertical; }
+
+/* form layout */
+form { margin-top: 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+
+/* pet list and card */
+.pet-list {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr;
+  margin-top: 12px;
+}
+@media(min-width:820px) {
+  .pet-list { grid-template-columns: repeat(2, 1fr); }
+}
+
+.pet-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px;
+  text-align: left;
+  border: 1px solid #eee;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.pet-card img {
+  width: 140px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.pet-card h2 { margin: 0 0 6px; font-size: 1.05rem; }
+.pet-card p { margin: 4px 0; font-size: 0.95rem; color: #333; }
+.pet-card .adopt-btn {
+  margin-top: 8px;
+  width: 100%;
+}
+
+/* profile page */
+#profileDetails {
+  text-align: left;
+  background: #fafafa;
+  border: 1px solid #eee;
+  padding: 12px;
+  border-radius: 8px;
+}
+#myPetsList, #ownerApplications {
+  margin-top: 8px;
+}
+
+/* login icon top-right */
+.login-container {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  z-index: 20;
+}
+.login-icon {
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+  display: inline-block;
+}
+.login-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.2));
+}
+
+/* small helper text & links */
+a { color: #1976D2; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* form narrow screens adjustments */
+@media (max-width:520px) {
+  .container, .form-container { padding: 14px; border-radius: 10px; }
+  .login-icon { width: 36px; height: 36px; top: 12px; right: 12px; }
+}
+
+/* subtle utility */
+.small { font-size: 0.9rem; color: #555; margin-top: 8px; }
+
+/* error / success hints (for later JS to toggle) */
+.hint { padding: 8px 10px; border-radius: 8px; margin: 8px auto; width: 100%; max-width: 640px; }
+.hint.success { background: #E8F5E9; color: #256029; border: 1px solid #C8E6C9; }
+.hint.error { background: #FFEBEE; color: #8B1B0B; border: 1px solid #FFCDD2; }
+
+
+/* Home page center container */
+.main-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #f8b400, #ff7a00);
+}
+
+.home-card {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  width: 350px;
+}
+
+.home-card h1 {
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.home-card p {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.btn-group {
+  margin-bottom: 15px;
+}
+
+.btn {
+  background-color: #ff7a00;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 10px;
+  text-decoration: none;
+  margin: 5px;
+  display: inline-block;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background-color: #f8b400;
+}
+
+/* Popup styling */
+.popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-content {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  width: 300px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.popup-content input {
+  width: 90%;
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.close {
+  float: right;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.forgot-text {
+  margin-top: 10px;
+}
+
+
+
